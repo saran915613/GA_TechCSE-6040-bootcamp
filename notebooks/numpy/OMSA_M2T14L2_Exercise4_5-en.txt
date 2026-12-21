@@ -1,0 +1,37 @@
+Welcome back.
+Hopefully everyone was successful in using ArgMin in exercise three,
+now we will continue with Lloyd's Algorithm.
+Now, in Exercise 4, we are given a clustering and
+we are asked to compute the center for each cluster.
+We know that the center is computed by taking the mean
+of the points in the cluster.
+Now we implement this in code, to do so,
+we can use a function from NumPy called mean.
+We apply this to cluster j and we can find the new center that way.
+Let's run our code and make sure it runs.
+In Excercise ,5 we want to able to return the within-cluster
+sum of squares when we are given the squared distances,
+we've given you a hint to use numpy.amin.
+Using that function we pass an array of input data and
+the access on which to evaluate and in return, the minimum of the array is given.
+We've provided an example for which for
+every column we get the smallest value returned and then added together.
+Running our code, we see that it passes.
+Lastly we have provided a function called has_converged which will check to see
+whether the centers have moved given two instances of center values,
+this will be helpful in Exercise 6.
+On your own, attempt Exercise 6, you will want to
+combine what we have done in the previous exercises to create Lloyd's algorithm.
+Let's recall the process for Lloyd's.
+Given an initial set of centers, find the square distance for
+the points to the centers.
+Then assign the points to a cluster which we did in exercise three.
+Now given the cluster recalculate the centroid for
+the cluster which we did in exercise four.
+Finally use the has converged function to see if the centers have moved.
+Once you have completed exercise six, we have provided some code so
+that you can visualize how the points were clustered.
+It should be noted that we walked you through had implemented k-means, but
+there are already existing implementations as well.
+Scipy's implementation is below and will yield similar results.
+[SOUND]

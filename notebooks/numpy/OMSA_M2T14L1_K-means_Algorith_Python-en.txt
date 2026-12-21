@@ -1,0 +1,53 @@
+In the previous lesson, we learned about clustering via k-means.
+Now, we will walk through how to implement this algorithm in Python.
+First, we will use our usual data matrix convention.
+That is, each row of matrix X is one of m observations,
+and each column is one of d predictors.
+We won't need a dummy column of ones, in this case.
+First, let's import some important packages.
+We will then use the following dataset which some of you may recognize from
+previous lessons.
+Additionally, we have some helper functions that were created when we looked
+at logistic regression.
+make_scatter_plot does as the name implies, AKA makes a scatter plot.
+mark_matches checks if two Numpy arrays of 0 and
+1 have the same label at corresponding entries.
+And finally,
+count_matches will determine the number of mismatches between two sets of labels.
+Now, using make_scatter_plot,
+we can visualize the data frame we are currently working with.
+We know that the data frame has three columns, x_1, x_2, and label.
+We will store the values from x_1 and x_2 in a matrix called points,
+while the labels column will be stored in a matrix called labels.
+We will then store the shape of the points matrix in n and d and
+set our initial guess for the number of clusters equal to 2.
+Note that the labels in the data frame should not be used in
+the k-means algorithm, we only use them later for verification.
+Now, to start the algorithm, we need an initial guess for the centroids.
+So let's randomly choose k observations from the data.
+In exercise 1 you are asked to complete the following function,
+which should randomly select k of the given observations.
+Take a few minutes, pause the video, and try exercise 1 on your own.
+Now that you have had a chance to try exercise 1 on your own,
+let's review the solution before moving on and implementing Lloyd's algorithm.
+In this case, we want to randomly sample k observations from X.
+Thus, we can use Numpy's random.choice function,
+which takes an array for which the sample will be generated,
+the size and whether to replace the values.
+Finally, we return the randomly selected k values as a k by d Numpy array.
+Let's just run the code and make sure everything runs.
+Our initial centers have been selected.
+The next step in the algorithm is to compute the distances.
+We want to implement a function that computes a distance matrix
+such that we get the squared distance from a point to the center.
+Thus, using a for loop for the range of m, AKA the length of the matrix X.
+We can use Numpy's linalg.norm function to return the matrix norm.
+And in this case, the two norm is what is desired.
+We will run the code, and make sure exercise two works.
+On your own, please attempt exercise 3.
+In this exercise, you are asked to write a function that uses the distance matrix
+that we found in exercise 2 to assign a cluster label to each point.
+This is done by finding the argmin for each point i,
+such that sij is the minimum squared distance for point i.
+It might be helpful to note that Numpy has a function called argmin.
+[MUSIC]
