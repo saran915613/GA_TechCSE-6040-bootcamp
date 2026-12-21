@@ -1,0 +1,69 @@
+Hi, in this topic we will learn about NumPy.
+NumPy is a Python module that provides fast primitives for
+multidimensional arrays.
+It's well suited to implementing an algebraic algorithms and for
+those it can be much faster than Python's native list and dictionary types.
+Especially, when you only need to store and operate on numerical data.
+To set up, go ahead and run the first code set,
+this imports the NumPy package that is required for this lesson.
+As mentioned earlier, NumPy provides fast primitives for multidimensional arrays.
+Let's look at how to create an array in NumPy.
+np.array helps you do that, all it takes is a list of numerical elements.
+As you can see from above, that it outputs something that looks like a list.
+Then why even bother with NumPy when you already have Python's native list and
+dictionaries to store and operate a numerical data.
+The answer is simple, it is quite faster to perform operations on NumPy arrays.
+Let's look at an example.
+Here we will compare the time it takes to calculate the squares of 10 million
+integers numbered from 1 to 10 million.
+This code cell creates a simple Python list with the squares of the 10 million
+elements.
+We use the range function to generate the numbers.
+In the next code set, we will perform the same operation, but on a binary.
+Here, we use the arrange function to create these numbers.
+Go ahead and run these code cells to look at the time it takes to perform these
+operation on the native lists and on the NumPy array.
+Now, that we understand that NumPy does provide fast primitives to work with
+numerical data, let's move on and
+learn the different functionalities available in NumPy.
+Let's start with creating multidimensional arrays,
+as we have seen above while creating a simple array we input a list.
+Let's start creating a multidimensional arrays,
+as we have seen about while creating a simple array, we parson a list.
+It's the same event for creating a multidimensional array,
+but here we will nest each dimension within that list.
+Lets look at an example below.
+Here we pass ina list that has three elements.
+And each of these elements have four elements.
+Thus the dimension of this array will be 3x4, that is 3 rows and 4 columns.
+Run this code said to print out a number array we just created.
+Now, look at the next code set, this provides some useful method
+that will tell you about the dimensions of the array and it shape, go ahead and
+run them to look at the results.
+The next code cell gives you another example.
+Run this code cell to understand more on how to create multi-damage in arrays
+and NumPy.
+NumPy also has some routines for creating various kinds of structured matrices,
+which are similar to those found in MATLAB and Octave.
+np.zeros gives you a zero matrix.
+Here, we are creating a 3x4 matrix with all its elements as zeroes.
+Similarly, NumPy.once gives you a matrix with all it's elements equal to 1.
+Np.eye gives you an identity matrix.
+Since identity matrices are square matrices,you can input just one
+dimensional value.
+Here, we are creating a 3x3 identity matrix.
+Now, in this code cell we are creating a diagonal matrix with elements one,
+two and three.
+Here we don't have to mention the shape of the a matrix, as NumPy automatically
+detects the shape of this using the number of elements given in the input.
+Notice that the shape of the matrix is given as a tuple,
+while all the elements will be given as a list.
+You could also create an uninitialized array using np.empty.
+Now, that you understand how to create arrays in NumPy, look at Exercise 1.
+This exercise provides you with an identity matrix created in two different
+ways, which I find to be equal as per the assertion.
+But in fact there's a subtle difference between the I matrix and
+the I_u matrices created.
+Explain that difference over here.
+Once done, you can move on to the next lesson.
+[SOUND]

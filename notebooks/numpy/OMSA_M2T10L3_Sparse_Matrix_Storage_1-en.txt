@@ -1,0 +1,75 @@
+Hi, this lesson is about sparse matrices.
+In our previous lesson, we looked at how to store dense matrices.
+Recall from our earlier topics about default dictionaries, and
+how we use them to store sparse matrices.
+Here, we will look at NumPy implementation of the same.
+To get started, go ahead and download the dataset from this link.
+And save in the same folder as your notebook.
+Once done, import all the required libraries for this list.
+Let's start by looking at the sample dataset.
+It's a list of pairs of strings.
+These strings corresponds to Yelp user IDs.
+A pair ab exist if user a is friend on Yelp with user b.
+Pause the video here and take a moment to look at exercise 1.
+In the marked down cell below the exercise was done what this particular
+code cell does.
+Hopefully, you could figure out that this code cell simply forces the target and
+the source edges to be created as well, but in the reverse order, and
+then drops the duplicates.
+The data frame edges, now thus contain ab pairs,
+as well as ba pairs, only if a and b are not equal.
+Moving on to sparse matrix storage.
+Let's quickly look at how a previous method for
+storing sparse matrices based on nested default dictionaries works and performs.
+This code set includes two functions called sparse matrix and a dense vector.
+Look at the code within these functions to recall, have you worked with sparse and
+dense vectors in earlier lessons?
+When done, go to exercise 2.
+This exercise asks you to perform matrix multiplication of A and x.
+You can assume that the keys of this sparse matrix data structure are integers
+in the interval 0 to s, where s is the number of rows or columns as appropriate.
+Recall the element-wise multiplication concept of the matrix multiplication.
+When y is equal to x, y of i is sum
+of all j for a, i, j into x of j.
+Breaking this down to code,
+the [INAUDIBLE] all the rows nested in a dictionary using A.items.
+This gives the keys and the values of the dictionary.
+The keys are the i values and the values of further are dictionaries.
+We will now retrieve over these values.
+Using row i.items, we get the j values from the keys,
+and the elements a_ij of the matrix from the values.
+As the discussed earlier, yi is the sum of all a_ij into xj.
+And that's it.
+The matrix multiplication is done, and this function returns the y matrix,
+You can run this code cell to verify if our function works correctly.
+Moving on, let's go back to our sample dataset and convert the edges input into
+a sparse matrix representing its connectivity graph.
+To do so, we'll first want to map names to integers.
+This code cell implements that field.
+Recall the names from about,
+which is a set containing names of source and target notes.
+Here we are creating two dictionaries, one for mapping the names to integers,
+And the other for integers ID to names.
+Now that we've mapped the names to integers, let's create a sparse matrix
+which has a value of 1, if the source and the target edge exist in the data.
+Let's start by calling an empty matrix G,
+that which using the function we defined above.
+We then iterate over each edge that is present in the data, and
+set the ij element of matrix to be 1.0.
+Remember, the i and j values can be obtained from
+the dictionary mappings we performed in the previous cell.
+Let's run this code cell and check if our implementation is correct or not.
+In the above we constructed G using integer keys.
+However, since we are after all using default dictionaries,
+we could use the same vertex names as keys.
+In the next code cell, we will construct a new sparse matrix H.
+We chooses the vertex names as keys instead of integer indices.
+Let's look at this code for implementation.
+It's quite simple and in terms that every edge is now mapped with a value of 1
+Now that we've created sparse matrices G and H, and learned how to perform matrix
+multiplication using dictionaries, go ahead and try exercise five on your own.
+This asks you to perform the same matrix multiplication we tried above, but
+with key vectors.
+Once done, you can check your solution with the test cell given below and
+if it all works well, you can move on to the next lesson.
+[SOUND]

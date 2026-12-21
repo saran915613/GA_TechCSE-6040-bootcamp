@@ -1,0 +1,102 @@
+Hi, welcome back.
+Hopefully, you could spot the differences between the two matrices in exercise one
+that we looked at in the previous lesson.
+But before we move on with this lesson,
+let's quickly take a look at the solution for it.
+When you print the two matrices,
+you can notice the difference in elements of each matrix.
+One is integers and the other has floats.
+This subtle difference is quite important to note.
+The routines for creating structured matrices in NumPy use the base type float.
+Moving on, in this lesson, we will talk about indexing and
+slicing of NumPy arrays.
+The usual zero based slicing and
+indexing notation you know and love from lists, is also supported for NumPy arrays.
+In the multidimensional case, including their natural dimension and
+logs with index ranges separated by commas.
+Recall C from a previous lesson.
+In the next code cell, we will slice the area C as given.
+Here, we are selecting the first element in the first dimension.
+The third element in the second dimension and
+all the elements in the third dimension.
+Run the code cell to get output.
+Now let's look at another example.
+Remember from less what this notation and slicing means.
+It is used to select elements in a particular order.
+For example, if you write, for
+example if you write, You're selecting every second element.
+And so in this example, we are selecting the second element in the first dimension.
+The first element in the second dimension, and all the elements in the third
+dimension, but in the reverse order given by this negative sign.
+Now that you understand slicing in a pie arrays go ahead and try Exercise 2.
+Now that you understand slicing in a pie arrays, go ahead and try Exercise 2.
+See as the matrix as shown in this figure.
+You are asked to slice the matrix to select each of the colored elements.
+Using what you have learned so far, slice the given matrix z to create z_orange,
+z_red, z_green and z_cyan.
+You can use the next code cell to check the correctness of your solution.
+One point to note is that, all slices are views.
+To help save memory when you slice a NumPy array,
+you're creating a view into that array.
+That means, modifications to the view will modify the original array.
+Let's see what this means, look at the example given below.
+Again, recall the given matrix C.
+We will now create a view called C_view that is slice C as given here.
+Next, we will perform an operation on this view by reversing all its elements.
+Next, we will perform an operation on this view by reversing all the elements with
+the negative sign.
+As mentioned earlier, any slicing is a view, and
+any changes to the view will be reflected in the original.
+Now print the matrix C to notice the changes.
+If you don't want to modify the original changes,
+you can use the copy function to create a copy of the slide that you can work with
+later, as shown in this particular example.
+And to check whether two NumPy array variables point to the same object,
+you can use the numpy.may_share memory function to check for that.
+There are two other common ways to index a NumPy array.
+That is one, to use a boolean mask, or to use a set of integer indices.
+Let's look at these two methods.
+We will start with using a set of integer indices.
+Let's create an ix as shown in this particular code set.
+We will now pull out an arbitrary set of elements by passing
+the list of some random indices as given in this particular list.
+Now, the second one is a boolean mask for indexing.
+Before we look at how to use a boolean mask for indexing, let's create one.
+Look at Exercise 3.
+Before looking at how to use the boolean mask for for indexing, let's create one.
+Look at Exercise 3.
+Given the input array, x bar,
+we will create an array mask_mult_3 such that each element in that is true only
+if that corresponding element is positive multiple of 3 and x.
+Let's translate this to code.
+We will now use this to slice x as shown in this code set.
+Moving on to Exercise 4.
+Using everything we've learned so far, let's try to solve Exercise 4.
+This is about completing the prime numbers sieve algorithm as
+illustrated in the figure.
+Given a positive integer n, the algorithm iterates from i belongs to 2 to square
+root of n, repeatedly crossing out values that are strict multiples of i.
+Crossing out means, maintaining an array of, say, booleans, and
+setting values that are multiples of i to False.
+Let's now implement this algorithm.
+We will define a function sieve that takes in the positive integer n.
+This function returns the prime number sieve shown above.
+That is, the function returns an array X such that,
+X of i is true if and only if i is a prime.
+Let's first start with an empty array called is_prime.
+Let's adapt some initial values.
+We know that 1 and 2 are not prime numbers,
+Which are nothing but elements with index 0 and index 1 in the sieve.
+We will now implement the sieving loop.
+As mentioned earlier, the algorithm looks through the 2 to square root of n and
+crosses out every multiple of that number.
+That translates to, for every integer from 2 to square root of n.
+Is_prime, every multiple of i that is 2 times or
+3 times of i is not a prime number.
+And that's it.
+It's a very simple algorithm.
+Let's run the code cell to look at the results.
+That is all for this lesson.
+In the next lesson, we will go through
+some more interesting applications of NumPy.
+[MUSIC]

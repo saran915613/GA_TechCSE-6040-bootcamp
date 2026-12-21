@@ -1,0 +1,107 @@
+Hi, welcome back.
+In this lesson we will cover dual space sparse metrics formats
+known as coordinate format and compressed barstool format.
+Let's start with the coordinate format.
+In this format we still treat this one each photos columns and
+elements of the metrics.
+The list rows contains the role numbers for
+each of the nonzero elements of the metrics.
+For example, over here,
+we have three elements in the first row and that's three zeros.
+And we have four elements in this second column.
+And we have four elements in the third row.
+And thus we have four 2s.
+Similarly, the columns list contains column numbers for
+each of the non zero elements.
+And finally, the values list contains all the non zero elements of the matrix.
+In this example, all the values are equal to one.
+In exercise six, we will implement this for our sample data set.
+Recall the name to ID dictionary that we created about that maps the.
+In this particular code set, we will create rows,
+columns, and values list using the integer mapping of each of our edges.
+You can check the implementation using this test cell.
+Moving on to exercise seven.
+Here we will perform the matrix multiplication AX where A is now
+stored in the coordinate format by the added triples R, C, and V.
+R, represents the list of row numbers.
+C, represents the list of column numbers.
+And V represents the values of the matrix.
+Let's first create a dense vector by using the function redefine the bound.
+Recall that y of i is the sum of all j, aij in to xj, while ij and
+aij are now stored in the list, R, C and V respectively.
+To iterate over all elements together,
+we'll combine the three lists together using the zip function.
+To iterate our all elements together,
+we will combine the three lists together using the zip function.
+We will then a xip for all j.
+We can now calculate the value of y[i].
+This function now returns the value of y.
+Run the test cell to check for the implementation.
+You can also note time it takes to perform the matrix calculation using
+the coordinate format.
+Now let's look at our second representation, the CSR format.
+That is the compressed sparse row format.
+If the sparse matrix has nnz nonzero entities,
+then the coordinate format needs 3nnz elements to store the matrix.
+We can further reduce the storage using the CSR format.
+In the CSR format, we essentially compress the row indices to row pointers.
+Let's look at our previous example itself.
+In coordinate format,
+we store the row parentheses of the non zero elements in an orderly fashion.
+Every consecutive element is either greater than or
+equal to its previous element.
+In the CSR format we will use row pointers to store the same information.
+In this example, we know that at the fourth element the row index changes.
+Thus, in the row pointer list we will only store this particular index number,
+which is index number three.
+Similarly, the next row changes at the seventh element.
+And thus we stored the number six, and so on for the other numbers.
+The columns and values list remain the same as the CEO format.
+Note that not all drawers will have nonzero elements.
+There could be some drawers that have all zero elements and
+thus it is easier to implement the CSR output lists using the COO output lists.
+In excercise eight,
+we will create the CSR data structure using the native Python lists.
+Let's start with the coordinate format.
+We will combine all the lists using the zip function, and
+then sort it by the row emphasis.
+This part helps you start with the first elements of the list.
+In this case, it is sorting by the new emphasis.
+We have provided CSR indices and valueless outputs.
+Go ahead and create the row pointers list.
+Do remember that not all rows will have nonzero elements.
+Once done, you can use the test cell to check for your solution and
+then move onto exercise nine.
+In Exercise 9, you are asked to perform the matrix
+multiplication just like the one we did for the coordinate format.
+But now with the compressed format.
+The function given below, Takes inputs,
+the three CSR output list that you created above and the vector x.
+This function then returns the y matrix which is the multiplication of
+a styled in the CSR format and the vector x.
+Go ahead and complete this exercise.
+You can then use the test cell to check your implementation later and also
+note the time it takes to perform this metrics multiplication in the CSR format.
+Moving on.
+So far we've looked at four different ways of storing sparse matrixes.
+Two, using default dictionaries.
+One with integer indices and the other with keyed indices.
+And the other two using Python list and the coordinate and the compressed formats.
+We also compared the performance of matrix multiplication for
+all of these different representations.
+What you should have noticed is that the list based coordinate and
+compressed formats.
+Do not lead to much faster implementations than the dictionary based methods.
+Let's try the Scipy's native coordinate and CSI implementations, Instead.
+This below code delta [INAUDIBLE] implementation for you.
+Here we will be using the Scipy's, the four coordinate metrics format, and
+the metric formats to perform those implementations.
+When you are done with all of these exercises you can compare the time taken
+for all the different ways to see which performs better.
+Hopefully, you now know how to work with vectors and
+matrices in Python using np.py, and other data structures.
+This concepts are very useful in linear algebra implementations and
+most of the calculations involve matrices.
+And the next few topics, we will go through some very specific applications,
+and the usage of np.py.
+[SOUND]

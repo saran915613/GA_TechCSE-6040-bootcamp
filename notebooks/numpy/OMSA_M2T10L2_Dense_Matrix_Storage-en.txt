@@ -1,0 +1,87 @@
+Hi, welcome back.
+This lesson is a brief introduction to efficient storage of matrices.
+We will talk about dense matrix storage and
+the two layouts in which matrices can be stored.
+We will then look at matrix multiplication in Numpy.
+For linear algebra,
+we will especially interested in 2D arrays which we will store matrices.
+For this common case,
+there's a subtle performance issue related to how matrices are stored in memory.
+To give a background, physical storage, whether it be memory or
+disk, is basically one big array.
+And because of how physical storage is implemented, it turns out that it is much
+faster to access consecutive elements in memory than, say, to jump around randomly.
+A matrix is a two-dimensional object, thus when it is stored in memory,
+it must be mapped in some way to the one-dimensional physical array.
+There are many possible mappings, but the two most common conventions are known as
+the column-major and the row-major layouts.
+In the column-major matrix, as you can see, The matrix will
+be stored in a one-dimensional array by stacking the columns one after the other.
+While in the row-major matrix, we stack rows.
+Now that you understand the difference between a column-major matrix and
+a row-major matrix, let's do an exercise.
+In exercise one, we will store matrix A, which is column-major, and matrix B,
+which is row-major, and a one-dimensional array H.
+Let's define a function called linearize_colmajor,
+that's stores column-major matrix of order m by n into a one-dimensional array.
+This function takes inputs i, j, m, and n.
+i and j are the indices of each element of the matrix, while m and
+n are the number of rows and columns of that matrix.
+This exercise asks you to return the one-dimensional array index of each
+element of the matrix.
+Thus, every element i, j in the matrix when stacked column-wise,
+will have an index of i + j * m.
+Similarly, the next code cell asks you to return the index of every element of
+a row-major matrix.
+Here every row is stacked,
+thus each element's row index gets multiplied with the column number.
+You can run the next code cell to check if your functions work properly.
+Now that you know how to store matrices in a one-dimensional array,
+let's look at how Numpy stores it.
+The default in Numpy is row-major, however you can ask for either layout.
+The way you do it is by calling an additional parameter input called order,
+as shown here.
+Order='F' is for column-major, while order='C' is for row-major.
+Let's now see if there's any difference in performance if you use column major versus
+row major matrices.
+Let's look at exercise 2.
+This exercise compares the speed of scaling each column of matrix
+by a value for the two given layouts.
+Let's write a function, given a matrix A that scales each column A of j by j.
+That is, for every column j in the matrix A,
+it is scaled by the value of that column.
+This prints the time taken for each of the layouts.
+You can also try scaling up each row and
+compare the performance of the two layouts.
+Let's now look at matrix multiplication in Numpy.
+If you're not familiar with the matrix multiplication,
+look at the notes available on this link.
+We will create a matrix A and
+a vector x to perform the matrix-vector multiplication A x.
+A is an n-by-n matrix, while x is a vector with length n.
+While also doing matrix multiplication and Numpy,
+we will also do it using Python's native lists to just compare the performance.
+Let's first define n, we will choose the value of n to be 2,500.
+You can choose a smaller value for debugging purposes later.
+We will then create a vector x and a matrix A using Python's lists.
+Here, we will assume column major while creating these matrices.
+We will now create the same matrices using Numpy.
+The next code cell performs a matrix multiplication in Numpy.
+np.dot is used to do the multiplication.
+This prints the time taken to perform the matrix multiplication using Numpy.
+Now in the next exercise, you're asked to perform the same matrix multiplication,
+but using the native Python lists we created above.
+Later, you can then compare the performance of the matrix multiplication
+using the lists, and using the Numpy.
+For exercise 3, we've already defined a function that takes the dimensions
+of the matrix, the matrix itself, and the vector.
+And this should return the vector y, that is a matrix multiplication of A and x.
+That is, y = A x.
+Go ahead and try this exercise on your own.
+Remember the concept of element-wise multiplication from the notes about one
+matrix multiplication.
+Using that idea, you will be able to write a simple code that does the required.
+Later you can use the next two code cells to check the difference in performance for
+both the methods.
+Once you're done, you're ready to move on the next lesson.
+[MUSIC]
