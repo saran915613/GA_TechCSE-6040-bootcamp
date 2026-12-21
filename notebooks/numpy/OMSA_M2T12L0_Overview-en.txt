@@ -1,0 +1,86 @@
+So our next topic is linear regression.
+You probably already know it from another class,
+but our perspective on it in this class is a little bit different.
+So, for instance, in a statistics class, you might derive and
+analyze the model from first principles of probability.
+But, in this class, we're interested in computational methods.
+So, we'll instead take a more ad hoc approach to presenting a problem.
+It's entirely equivalent to other derivation methods, but
+it has the advantages of, one, leading to an algorithm, and,
+two, highlighting numerical and computational issues.
+So with that, let's get started.
+Okay, so here's the setup.
+Consider a set of observations made up of pairs of values Xi, Yi.
+Now suppose they are m such points.
+If the values are continuous,
+we can make a two dimensional xy scatter plot of these pairs.
+Each point in the scatter plot is an observation.
+Now, in general, we believe that there's some model that can represent these data.
+Let's think of that as some mathematical function, f, that maps some input value,
+x, to an output, y.
+Let's refer to the output, y, as the response variable or just response.
+And let's call the input variable, x, the predictor.
+Now, for these data, it looks like a line might be a good model.
+And here's a formula for such a linear model, y = alpha times x + beta.
+The coefficient, alpha, measures the slope of this line.
+The parameter, beta, is the y-intercept.
+Of course, this is just a cartoon, so let's switch over to a notebook and
+look at some real data.
+This notebook is based on a 1968 study by Wagner Agahajanian and Bing.
+They measured math test scores for seven students, so these scores are the output.
+And they gave each student differing amounts of lysergic acid diethylamide.
+That's LSD for short.
+And, yes, scientific studies in the 60's were arguably
+a lot more interesting than they are today.
+Now let's turn to the first code cell.
+It first downloads the raw data.
+It then displays it.
+Here's the output data frame.
+It's a tibble whose two columns are the observed values of the response and
+predictor variables.
+Now let's move to the next cell.
+It takes these two variables,
+it then creates a simple 2-D scatter plot of the data, and here's the output.
+Lo and behold, the higher the concentration of LSD in
+a student's tissue, the lower his or her test score.
+Keep that in mind for this class' final exam.
+And assuming you're not under the influence,
+you'll see that a straight line might be a groovy model for this data set.
+Now, there are many line you could've tried to draw through these points, so
+which one is the best?
+Consider some data point, xi, yi.
+Plugging the value of xi into the model produces, at best,
+some approximation of the true output, yi.
+Let's call that model output and yi hat.
+It's our model's estimate of the true value yi.
+So how good is this estimate?
+Well, let's measure the difference.
+Consider the difference yi hat- yi.
+Let's call that ri.
+That's also called the residual at xi.
+Think of it as the error in the models prediction,
+relative to the observed value.
+We can now define our computational task.
+Start with the residual, ri.
+Now consider squaring it.
+Intuitively, squaring the residual has the effect of significantly amplifying
+big residuals.
+Now sum all the residuals.
+Let's try to choose the model parameters, alpha and beta,
+to minimize this quantity, which is the sum of squared residuals.
+This is the linear regression problem.
+So I started this lesson by saying we would approach the problem of linear
+regression in an ad hoc way.
+Now the ad hoc part is the objective function.
+After all, why minimize the sum of squared residuals as opposed to, say,
+the absolute value of the residuals, or maybe something even higher than squares?
+So one reason is that there's a statistical interpretation which is
+more rigorous, and which you may have already seen or
+will soon see in a different class.
+But a second, as we'll soon see, is that the math needed to solve the problem
+actually works out nicely for this particular choice of the objective.
+Now there's also a third reason,
+which is that solving the optimization problem will yield an algorithm.
+So take a moment to review this topic, preferably while sober, and,
+when you get back, let's see how to get there.
+[MUSIC]
